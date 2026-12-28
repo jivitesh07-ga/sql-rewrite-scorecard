@@ -60,6 +60,8 @@ sql-rewrite-gate --schema schema.sql --dialect postgres --sql-file queries/
 [BLOCK] [rule01] queries/inactive.sql:1 (customers.id NOT IN orders.customer_id): Blocked: orders.customer_id is
 nullable; NOT IN to NOT EXISTS is unsound under SQL three-valued logic. [rule01_unsound_nullable]
 ```
+To export blocked findings for GitHub Code Scanning, run `sql-rewrite-gate --schema schema.sql --sql-file queries/ --format sarif > results.sarif`. Use repository-relative paths for source links. Inline queries use `inline.sql`. Blocked queries still exit with status 1 unless you pass `--warn-only`. The default is `--format text`, and `--json` remains an alias for `--format json`.
+
 
 For MySQL or MariaDB, export the schema without rows and select the MySQL reader:
 
